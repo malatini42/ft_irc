@@ -45,15 +45,13 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 			ss << comma << "Your host is " << IRC_HOST << ", running version "
 				<< IRC_VER; break;
 		case RPL_CREATED:
-			if (!__APPLE__)
-			{
-				ss  << comma << "This server was created " << ctime(&_startupTime);
-				ss.seekp(-1, std::ios_base::end); break;
-			}	
+			ss << comma << "This server was created " << ctime(&_startupTime);
+			ss.seekp(-1, std::ios_base::end);
+			break;
 		case RPL_MYINFO:
-			if (!__APPLE__)
-				ss  << IRC_HOST << ' ' << IRC_VER << ' ' << "biklmnopstv " << comma
-					<< CHAN_VALID_MODES; break;
+			ss << IRC_HOST << ' ' << IRC_VER << ' ' << "biklmnopstv " << comma
+				<< CHAN_VALID_MODES;
+			break;
 		case RPL_UMODEIS:
 			ss  << comma << params[0]; break;
 		case RPL_ADMINME:
@@ -107,8 +105,8 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 		case RPL_MOTD:
 			ss  << comma << " " << params[0]; break;
 		case RPL_ENDOFMOTD:
-			if (!__APPLE__)
-				ss  << comma << "End of message of the day."; break;
+			ss << comma << "End of message of the day.";
+			break;
 		case RPL_YOUREOPER:
 			ss  << comma << "You are now an IRC operator"; break;
 		case RPL_TIME:
@@ -125,8 +123,8 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 		case ERR_NOTEXTTOSEND:
 			ss  << comma << "No text to send"; break;
 		case ERR_UNKNOWNCOMMAND:
-			if (!__APPLE__)
-				ss  << params[0] << " " << comma << "Unknown command"; break;
+			ss << params[0] << " " << comma << "Unknown command";
+			break;
 		case ERR_NOMOTD:
 			ss  << comma << "MOTD File is missing"; break;
 		case ERR_NONICKNAMEGIVEN:

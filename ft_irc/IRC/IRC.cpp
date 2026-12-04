@@ -103,16 +103,18 @@ bool	IRC::processClientCommand(t_clientCmd const &command,
 
 void	IRC::clientDisconnect(int fd)
 {
-	User	*user(_users[fd]);
-	
-	if (_users.find(fd) != _users.end())
+	std::map<int, User *>::iterator	userIt(_users.find(fd));
+
+	if (userIt != _users.end())
 	{
-		if (user->_registered)
+		User	*user(userIt->second);
+
+		if (user && user->_registered)
 			removeFromAllChannel(user);
 		delete user;
-		_users.erase(fd);
+		_users.erase(userIt);
 	}
-	return ; 
+	return ;
 }
 
 int	IRC::getVictim(void)

@@ -28,6 +28,8 @@
 #define USR_HOST	            "user.ft-irc.42.fr"
 
 #include <string>
+#include <utility>
+#include <vector>
 
 typedef std::pair<int, std::string> t_clientCmd;
 
