@@ -228,3 +228,7 @@ python3 proxy.py
 ```
 
 Our proxy and bot bonus are not working perfectly so don't mind errors from them.
+
+## Windows
+
+Use [WSL 2 with Ubuntu 24.04](WINDOWS.md) to build and run this POSIX project on Windows.
