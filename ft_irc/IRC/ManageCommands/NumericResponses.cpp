@@ -12,13 +12,6 @@
 
 #include <IRC.hpp>
 
-static std::string	toStrZeroPadded(void)
-{
-	char		buf[16];
-	std::string	res(buf);
-	return res;
-}
-
 std::string	IRC::getResponseFromCode(User *user, int code,
 	std::string params[]) const
 {
@@ -26,17 +19,7 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 	std::string		comma;
 
 	comma = ":";
-	if (!__APPLE__)
-	{
-		// Group project was validated on linux VM like this
-		ss	<<	_prefix
-			<< " " << toStrZeroPadded()
-			<< " " << user->_nick << " ";
-	}
-	else
-	{
-		ss << _prefix << " " << code << " " << user->_nick << " ";
-	}
+	ss << _prefix << " " << code << " " << user->_nick << " ";
 	switch (code)
 	{
 		case RPL_WELCOME:
@@ -178,13 +161,12 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 	}
 	// For debug purposes
 	// std::cout << "Code is : " << code << std::endl;
-	if (!__APPLE__)
+#ifndef __APPLE__
+	ss << CMD_DELIM;
+#else
+	if (code != RPL_CREATED && code != RPL_MYINFO
+			&& code != ERR_UNKNOWNCOMMAND)
 		ss << CMD_DELIM;
-	else
-	{
-		if (code != RPL_CREATED && code != RPL_MYINFO
-				&& code != ERR_UNKNOWNCOMMAND)
-			ss << CMD_DELIM;
-	}
+#endif
 	return ss.str();
 }
