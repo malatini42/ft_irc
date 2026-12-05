@@ -20,7 +20,7 @@ void	IRC::nick(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	if (cmd._params.empty())
 	{
-		resp = getResponseFromCode(user, ERR_NONICKNAMEGIVEN, NULL);
+		resp = getResponseFromCode(user, ERR_NONICKNAMEGIVEN, makeStringParams());
 		pushToQueue(user->_fd, resp, responseQueue);
 		return ;
 	}
@@ -29,19 +29,19 @@ void	IRC::nick(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	if (!User::checkNickValidChars(nick))
 		resp = getResponseFromCode(user,
-			ERR_ERRONEUSNICKNAME, (std::string[]){ nick });
+			ERR_ERRONEUSNICKNAME, makeStringParams( nick ));
 	else if (nick == user->_nick)
 		return;
 	else if (getUserByNick(nick))
 		resp = getResponseFromCode(user, 
-			ERR_NICKNAMEINUSE, (std::string[]){ nick });
+			ERR_NICKNAMEINUSE, makeStringParams( nick ));
 	else
 	{
 		newUser = !(user->_registered);
 		if (!newUser)
 			resp = appendUserNotif(
 				user,
-				(std::string[]){ "NICK", ":" + nick, "" },
+				makeStringParams( "NICK", ":" + nick, "" ),
 				getCommonUsers(user),
 				responseQueue
 			);

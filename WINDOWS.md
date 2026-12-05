@@ -20,7 +20,7 @@ sudo apt install -y build-essential git python3
 Clone the repository inside the Linux filesystem (for example, under ~/src), not under /mnt/c, then install the project dependencies:
 
 ~~~sh
-sudo apt update && sudo apt install -y build-essential python3
+sudo apt update && sudo apt install -y build-essential clang python3
 ~~~
 
 ## Build and check
@@ -28,7 +28,7 @@ sudo apt update && sudo apt install -y build-essential python3
 From the repository root in the Ubuntu terminal:
 
 ~~~sh
-make -C ft_irc CXX=g++ fclean test
+make -C ft_irc CXX=clang++ fclean test
 ~~~
 
 The Windows-hosted WSL GitHub Actions job installs the same Ubuntu environment, then compiles the project and runs its automated checks. For graphical projects it validates the build and non-graphical tests; opening a game window still requires WSLg or another configured X server.

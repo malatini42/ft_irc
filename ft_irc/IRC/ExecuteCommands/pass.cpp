@@ -19,11 +19,11 @@ void	IRC::pass(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	if (user->_passwordOK)
 		resp = getResponseFromCode(user, ERR_ALREADYREGISTRED,
-			(std::string[]){ user->_nick });
+			makeStringParams( user->_nick ));
 
 	if (cmd._params.empty())
 		resp = getResponseFromCode(user, ERR_NEEDMOREPARAMS,
-			(std::string[]){ cmd._type });
+			makeStringParams( cmd._type ));
 	else if (cmd._params[0] == _svPassword)
 		user->_passwordOK = true;
 	if (!resp.empty())

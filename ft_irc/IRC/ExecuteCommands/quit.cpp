@@ -21,7 +21,7 @@ void	IRC::quit(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	appendUserNotif(
 		user,
-		(std::string[]){ "QUIT", ":" + msg, "" },
+		makeStringParams( "QUIT", ":" + msg, "" ),
 		getCommonUsers(user), responseQueue
 	);
 

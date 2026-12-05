@@ -20,7 +20,7 @@ void	IRC::topic(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 	if (cmd._params.empty())
 	{
 		resp = getResponseFromCode(user,
-			ERR_NEEDMOREPARAMS, (std::string[]){ cmd._type });
+			ERR_NEEDMOREPARAMS, makeStringParams( cmd._type ));
 		pushToQueue(user->_fd, resp, responseQueue);
 		return ;
 	}
@@ -30,25 +30,25 @@ void	IRC::topic(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	if (!chan)
 		resp = getResponseFromCode(user, 
-				ERR_NOSUCHCHANNEL, (std::string[]){ chanName });
+				ERR_NOSUCHCHANNEL, makeStringParams( chanName ));
 	else if (cmd._params.size() == 1)
 		resp = (chan->_topic.empty())
 			 ? getResponseFromCode(user, 
-			 	RPL_NOTOPIC, (std::string[]){ chanName })
+			RPL_NOTOPIC, makeStringParams( chanName ))
 			 : getResponseFromCode(user, 
-			 	RPL_TOPIC, (std::string[]){ chanName, chan->_topic });
+			RPL_TOPIC, makeStringParams( chanName, chan->_topic ));
 	else if (!chan->hasJoined(user))
 		resp = getResponseFromCode(user, 
-				ERR_NOTONCHANNEL, (std::string[]){ chanName });
+				ERR_NOTONCHANNEL, makeStringParams( chanName ));
 	else if (!chan->isOperator(user) && !chan->_anyoneCanSetTopic)
 		resp = getResponseFromCode(user,
-			ERR_CHANOPRIVSNEEDED, (std::string[]){ chanName });
+			ERR_CHANOPRIVSNEEDED, makeStringParams( chanName ));
 	else
 	{
 		chan->_topic = cmd._params[1];
 		resp = appendUserNotif(
 			user,
-			(std::string[]){ "TOPIC", chanName, ":" + chan->_topic, "" },
+			makeStringParams( "TOPIC", chanName, ":" + chan->_topic, "" ),
 			chan->_users, responseQueue, true
 		);
 	}

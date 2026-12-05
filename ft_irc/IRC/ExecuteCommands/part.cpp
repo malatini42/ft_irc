@@ -21,7 +21,7 @@ void	IRC::part(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 	if (cmd._params.empty())
 	{
 		resp = getResponseFromCode(user, 
-			ERR_NEEDMOREPARAMS, (std::string[]){ cmd._type });
+			ERR_NEEDMOREPARAMS, makeStringParams( cmd._type ));
 		pushToQueue(user->_fd, resp, responseQueue);
 		return ;
 	}
@@ -35,27 +35,27 @@ void	IRC::part(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 		if (!chan)
 		{
 			resp = getResponseFromCode(user, 
-				ERR_NOSUCHCHANNEL, (std::string[]){ chanName });
+				ERR_NOSUCHCHANNEL, makeStringParams( chanName ));
 			pushToQueue(user->_fd, resp, responseQueue);
 			continue ;
 		}
 		else if (!chan->hasJoined(user))
 		{
 			resp = getResponseFromCode(user, 
-				ERR_NOTONCHANNEL, (std::string[]){ chanName });
+				ERR_NOTONCHANNEL, makeStringParams( chanName ));
 			pushToQueue(user->_fd, resp, responseQueue);
 			continue ;
 		}
 		else if (cmd._params.size() == 1)
 			appendUserNotif(
 				user,
-				(std::string[]){ "PART", ":" + chanName, "" },
+				makeStringParams( "PART", ":" + chanName, "" ),
 				chan->_users, responseQueue
 			);
 		else
 			appendUserNotif(
 				user,
-				(std::string[]){ "PART", chanName, ":\"" + cmd._params[1] + "\"", "" },
+				makeStringParams( "PART", chanName, ":\"" + cmd._params[1] + "\"", "" ),
 				chan->_users, responseQueue
 			);
 		userLeaveChannel(user, chan);

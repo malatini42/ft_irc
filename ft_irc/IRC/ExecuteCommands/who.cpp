@@ -37,7 +37,7 @@ void	IRC::chanWho(User *user, std::string const &mask, bool o,
 			flag += "@";
 		resp += getResponseFromCode(
 			user, RPL_WHOREPLY,
-			(std::string[]){ mask, u->_uname, u->_nick, flag, u->_rname }
+			makeStringParams( mask, u->_uname, u->_nick, flag, u->_rname )
 		);
 	}
 	pushToQueue(user->_fd, resp, responseQueue);
@@ -78,7 +78,7 @@ void	IRC::userWho(User *user, std::string mask, bool o,
 				flag += "*";
 			resp += getResponseFromCode(
 				user, RPL_WHOREPLY,
-				(std::string[]){ "*", u->_uname, u->_nick, flag, u->_rname }
+				makeStringParams( "*", u->_uname, u->_nick, flag, u->_rname )
 			);
 		}
 	}
@@ -95,7 +95,7 @@ void	IRC::who(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 	if (cmd._params.empty())
 	{
 		resp = getResponseFromCode(user,
-			ERR_NEEDMOREPARAMS, (std::string[]){ cmd._type });
+			ERR_NEEDMOREPARAMS, makeStringParams( cmd._type ));
 		pushToQueue(user->_fd, resp, responseQueue);
 		return ;
 	}
@@ -107,7 +107,7 @@ void	IRC::who(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 		chanWho(user, mask, o, responseQueue);
 	else
 		userWho(user, mask, o, responseQueue);
-	resp = getResponseFromCode(user, RPL_ENDOFWHO, (std::string[]){ mask });
+	resp = getResponseFromCode(user, RPL_ENDOFWHO, makeStringParams( mask ));
 
 	pushToQueue(user->_fd, resp, responseQueue);
 	return ;

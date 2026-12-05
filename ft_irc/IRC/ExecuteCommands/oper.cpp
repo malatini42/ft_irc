@@ -21,16 +21,16 @@ void	IRC::oper(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	if (cmd._params.size() < 2)
 		resp = getResponseFromCode(user, 
-			ERR_NEEDMOREPARAMS, (std::string[]){ cmd._type });
+			ERR_NEEDMOREPARAMS, makeStringParams( cmd._type ));
 	else if ((cmd._params[0] != OPER_USERNAME && cmd._params[0] != OPER_MALATINI) || cmd._params[1] != OPER_PASSWORD)
 	{
 		std::cout << "OPERATION FAILED" << std::endl;
-		resp = getResponseFromCode(user, ERR_PASSWDMISMATCH, NULL);
+		resp = getResponseFromCode(user, ERR_PASSWDMISMATCH, makeStringParams());
 	}
 	else
 	{
 		user->_oper = true;
-		resp = getResponseFromCode(user, RPL_YOUREOPER, NULL);
+		resp = getResponseFromCode(user, RPL_YOUREOPER, makeStringParams());
 	}
 	pushToQueue(user->_fd, resp, responseQueue);
 	return ;

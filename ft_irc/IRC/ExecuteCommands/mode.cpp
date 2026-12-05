@@ -22,10 +22,10 @@ void	IRC::userMode
 	std::string	modeChanges;
 
 	if (nick != user->_nick)
-		resp = getResponseFromCode(user, ERR_USERSDONTMATCH, NULL);
+		resp = getResponseFromCode(user, ERR_USERSDONTMATCH, makeStringParams());
 	else if (modes.empty())
 		resp = getResponseFromCode(user, 
-			RPL_UMODEIS, (std::string[]){ user->getModes() });
+			RPL_UMODEIS, makeStringParams( user->getModes() ));
 
 	if (!resp.empty())
 	{
@@ -43,7 +43,7 @@ void	IRC::userMode
 			modeChanges += modes[i];
 		else if (res > 0)
 			resp += getResponseFromCode(user, res, 
-				(std::string[]){ modes.substr(i,1) });
+				makeStringParams( modes.substr(i,1) ));
 	}
 
 	if (!modeChanges.empty())
@@ -74,7 +74,7 @@ void	IRC::chanMode
 
 	if (!chan)
 		resp = getResponseFromCode(user, ERR_NOSUCHCHANNEL,
-			(std::string[]){ chanName });
+			makeStringParams( chanName ));
 	else if (modes.empty())
 	{
 		std::string	chanKey;
@@ -84,12 +84,12 @@ void	IRC::chanMode
 					: "<key>";
 		resp = getResponseFromCode(
 			user, RPL_CHANNELMODEIS,
-			(std::string[]){ chanName, chan->getModes(), chanKey }
+			makeStringParams( chanName, chan->getModes(), chanKey )
 		);
 	}
 	else if (!chan->isOperator(user))
 		resp = getResponseFromCode(user,
-			ERR_CHANOPRIVSNEEDED, (std::string[]){ chanName });
+			ERR_CHANOPRIVSNEEDED, makeStringParams( chanName ));
 
 	if (!resp.empty())
 	{
@@ -111,7 +111,7 @@ void	IRC::chanMode
 		{
 			resp += getResponseFromCode(
 				user, ERR_CUST_CMODEPARAM,
-				(std::string[]){ chanName, modes.substr(i, 1), errorName }
+				makeStringParams( chanName, modes.substr(i, 1), errorName )
 			);
 			continue ;
 		}
@@ -121,7 +121,7 @@ void	IRC::chanMode
 		if (res > 0)
 			resp += getResponseFromCode(
 				user, res,
-				(std::string[]){ param, modes.substr(i, 1), chanName, errorName }
+				makeStringParams( param, modes.substr(i, 1), chanName, errorName )
 			);
 		else if(!res)
 		{
@@ -151,7 +151,7 @@ void	IRC::chanMode
 		}
 		appendUserNotif(
 			user,
-			(std::string[]){ "MODE", chanName, msgToAll, "" },
+			makeStringParams( "MODE", chanName, msgToAll, "" ),
 			chan->_users, responseQueue
 		);
 	}
@@ -171,7 +171,7 @@ void	IRC::mode(Command const &cmd,
 	if (cmd._params.empty())
 	{
 		std::string resp(getResponseFromCode(user, 
-			ERR_NEEDMOREPARAMS, (std::string[]){ cmd._type }));
+			ERR_NEEDMOREPARAMS, makeStringParams( cmd._type )));
 		pushToQueue(user->_fd, resp, responseQueue);
 		return ;
 	}

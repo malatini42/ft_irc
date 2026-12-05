@@ -18,6 +18,21 @@
 #include <Channel.hpp>
 #include <Command.hpp>
 
+inline std::vector<std::string> makeStringParams(
+	std::string first = "", std::string second = "",
+	std::string third = "", std::string fourth = "",
+	std::string fifth = "")
+{
+	std::vector<std::string> params;
+
+	params.push_back(first);
+	params.push_back(second);
+	params.push_back(third);
+	params.push_back(fourth);
+	params.push_back(fifth);
+	return params;
+}
+
 class	IRC
 {
 	private:
@@ -47,10 +62,10 @@ class	IRC
 
 		std::string							getResponseFromCode(User *user,
 												int code,
-												std::string params[]) const;
+												std::vector<std::string> const &params) const;
 
 		std::string							appendUserNotif(User *user,
-												std::string params[],
+														std::vector<std::string> const &params,
 												std::set<User *> const &dest,
 												std::vector<t_clientCmd> &responseQueue,
 												bool excludeUser=false) const;

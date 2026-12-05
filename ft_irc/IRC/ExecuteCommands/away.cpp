@@ -20,12 +20,12 @@ void	IRC::away(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 	if (cmd._params.empty() || cmd._params[0].empty())
 	{
 		user->_awayMsg = "";
-		resp = getResponseFromCode(user, RPL_UNAWAY, NULL);
+		resp = getResponseFromCode(user, RPL_UNAWAY, makeStringParams());
 	}
 	else
 	{
 		user->_awayMsg = cmd._params[0];
-		resp = getResponseFromCode(user, RPL_NOWAWAY, NULL);
+		resp = getResponseFromCode(user, RPL_NOWAWAY, makeStringParams());
 	}
 	pushToQueue(user->_fd, resp, responseQueue);
 	return ;

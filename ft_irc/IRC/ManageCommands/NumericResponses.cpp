@@ -13,7 +13,7 @@
 #include <IRC.hpp>
 
 std::string	IRC::getResponseFromCode(User *user, int code,
-	std::string params[]) const
+	std::vector<std::string> const &params) const
 {
 	std::stringstream	ss;
 	std::string		comma;

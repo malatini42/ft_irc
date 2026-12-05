@@ -31,5 +31,5 @@ jobs:
           exec: |
             set -euo pipefail
             sudo apt-get update
-            sudo apt-get install --yes build-essential python3
-            make -C ft_irc CXX=g++ fclean test
+            sudo apt-get install --yes build-essential clang python3
+            make -C ft_irc CXX=clang++ fclean test
