@@ -20,9 +20,9 @@ void	IRC::notice(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	if (cmd._params.empty())
 		resp = getResponseFromCode(user, 
-			ERR_NORECIPIENT, (std::string[]){ cmd._type });
+			ERR_NORECIPIENT, makeStringParams( cmd._type ));
 	else if (cmd._params.size() == 1)
-		resp = getResponseFromCode(user, ERR_NOTEXTTOSEND, NULL);
+		resp = getResponseFromCode(user, ERR_NOTEXTTOSEND, makeStringParams());
 
 	if (!resp.empty())
 	{
@@ -38,11 +38,11 @@ void	IRC::notice(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 		Channel	*chan(getChannelByName(name));
 		if (!chan)
 			resp = getResponseFromCode(user, 
-				ERR_CANNOTSENDTOCHAN, (std::string[]){ name });
+				ERR_CANNOTSENDTOCHAN, makeStringParams( name ));
 		else
 			appendUserNotif(
 				user,
-				(std::string[]){ "NOTICE", name, ":" + msg, "" },
+				makeStringParams( "NOTICE", name, ":" + msg, "" ),
 				chan->_users, responseQueue, true
 			);
 	}
@@ -50,7 +50,7 @@ void	IRC::notice(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 	{
 		User	*target(getUserByNick(name));
 		if (!(target = getUserByNick(name)))
-			resp = getResponseFromCode(user, ERR_NOSUCHNICK, (std::string[]){ name });
+			resp = getResponseFromCode(user, ERR_NOSUCHNICK, makeStringParams( name ));
 		else
 		{
 			resp = getNoticeMsg(user->_prefix, target, msg);

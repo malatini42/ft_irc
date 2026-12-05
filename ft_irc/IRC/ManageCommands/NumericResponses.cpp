@@ -12,31 +12,14 @@
 
 #include <IRC.hpp>
 
-static std::string	toStrZeroPadded(void)
-{
-	char		buf[16];
-	std::string	res(buf);
-	return res;
-}
-
 std::string	IRC::getResponseFromCode(User *user, int code,
-	std::string params[]) const
+	std::vector<std::string> const &params) const
 {
 	std::stringstream	ss;
 	std::string		comma;
 
 	comma = ":";
-	if (!__APPLE__)
-	{
-		// Group project was validated on linux VM like this
-		ss	<<	_prefix
-			<< " " << toStrZeroPadded()
-			<< " " << user->_nick << " ";
-	}
-	else
-	{
-		ss << _prefix << " " << code << " " << user->_nick << " ";
-	}
+	ss << _prefix << " " << code << " " << user->_nick << " ";
 	switch (code)
 	{
 		case RPL_WELCOME:
@@ -45,15 +28,13 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 			ss << comma << "Your host is " << IRC_HOST << ", running version "
 				<< IRC_VER; break;
 		case RPL_CREATED:
-			if (!__APPLE__)
-			{
-				ss  << comma << "This server was created " << ctime(&_startupTime);
-				ss.seekp(-1, std::ios_base::end); break;
-			}	
+			ss << comma << "This server was created " << ctime(&_startupTime);
+			ss.seekp(-1, std::ios_base::end);
+			break;
 		case RPL_MYINFO:
-			if (!__APPLE__)
-				ss  << IRC_HOST << ' ' << IRC_VER << ' ' << "biklmnopstv " << comma
-					<< CHAN_VALID_MODES; break;
+			ss << IRC_HOST << ' ' << IRC_VER << ' ' << "biklmnopstv " << comma
+				<< CHAN_VALID_MODES;
+			break;
 		case RPL_UMODEIS:
 			ss  << comma << params[0]; break;
 		case RPL_ADMINME:
@@ -107,8 +88,8 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 		case RPL_MOTD:
 			ss  << comma << " " << params[0]; break;
 		case RPL_ENDOFMOTD:
-			if (!__APPLE__)
-				ss  << comma << "End of message of the day."; break;
+			ss << comma << "End of message of the day.";
+			break;
 		case RPL_YOUREOPER:
 			ss  << comma << "You are now an IRC operator"; break;
 		case RPL_TIME:
@@ -125,8 +106,8 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 		case ERR_NOTEXTTOSEND:
 			ss  << comma << "No text to send"; break;
 		case ERR_UNKNOWNCOMMAND:
-			if (!__APPLE__)
-				ss  << params[0] << " " << comma << "Unknown command"; break;
+			ss << params[0] << " " << comma << "Unknown command";
+			break;
 		case ERR_NOMOTD:
 			ss  << comma << "MOTD File is missing"; break;
 		case ERR_NONICKNAMEGIVEN:
@@ -180,13 +161,12 @@ std::string	IRC::getResponseFromCode(User *user, int code,
 	}
 	// For debug purposes
 	// std::cout << "Code is : " << code << std::endl;
-	if (!__APPLE__)
+#ifndef __APPLE__
+	ss << CMD_DELIM;
+#else
+	if (code != RPL_CREATED && code != RPL_MYINFO
+			&& code != ERR_UNKNOWNCOMMAND)
 		ss << CMD_DELIM;
-	else
-	{
-		if (code != RPL_CREATED && code != RPL_MYINFO
-				&& code != ERR_UNKNOWNCOMMAND)
-			ss << CMD_DELIM;
-	}
+#endif
 	return ss.str();
 }

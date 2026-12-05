@@ -19,10 +19,10 @@ void	IRC::user(Command const &cmd,
 	std::string	resp;
 
 	if (!user->isUsernameDefault())
-		resp = getResponseFromCode(user, ERR_ALREADYREGISTRED, NULL);
+		resp = getResponseFromCode(user, ERR_ALREADYREGISTRED, makeStringParams());
 	else if (cmd._params.size() < 4)
 		resp = getResponseFromCode(user, ERR_NEEDMOREPARAMS, 
-			(std::string[]){ cmd._type });
+			makeStringParams( cmd._type ));
 	else
 	{
 		user->setUsername(cmd._params[0]);

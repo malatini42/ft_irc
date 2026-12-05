@@ -53,10 +53,10 @@ void	IRC::sendWelcomeMessage(User *user,
 	std::vector<t_clientCmd> &responseQueue)
 {
 	std::string	resp(
-		  getResponseFromCode(user, RPL_WELCOME, (std::string[]){ user->_prefix })
-		+ getResponseFromCode(user, RPL_YOURHOST, NULL)
-		+ getResponseFromCode(user, RPL_CREATED, NULL)
-		+ getResponseFromCode(user, RPL_MYINFO, NULL)
+		  getResponseFromCode(user, RPL_WELCOME, makeStringParams( user->_prefix ))
+		+ getResponseFromCode(user, RPL_YOURHOST, makeStringParams())
+		+ getResponseFromCode(user, RPL_CREATED, makeStringParams())
+		+ getResponseFromCode(user, RPL_MYINFO, makeStringParams())
 	);
 	pushToQueue(user->_fd, resp, responseQueue);
 	Command	cmdMOTD(user, "MOTD");

@@ -19,12 +19,12 @@ void	IRC::kill(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	if (!user->_oper)
 		resp = getResponseFromCode(user, 
-			ERR_NOPRIVILEGES, NULL);
+			ERR_NOPRIVILEGES, makeStringParams());
 	else if (cmd._params.empty())
 		resp = getResponseFromCode(user, 
-			ERR_NEEDMOREPARAMS, (std::string[]){ cmd._type });
+			ERR_NEEDMOREPARAMS, makeStringParams( cmd._type ));
 	else if (cmd._params[0] == IRC_HOST)
-		resp = getResponseFromCode(user, ERR_CANTKILLSERVER, NULL);
+		resp = getResponseFromCode(user, ERR_CANTKILLSERVER, makeStringParams());
 
 	if (!resp.empty())
 	{
@@ -47,7 +47,7 @@ void	IRC::kill(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 		return ;
 	}
 	resp = getResponseFromCode(user, 
-		ERR_NOSUCHNICK, (std::string[]){ nick });
+		ERR_NOSUCHNICK, makeStringParams( nick ));
 	pushToQueue(user->_fd, resp, responseQueue);
 	return ;
 }

@@ -45,19 +45,19 @@ void	IRC::motd(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 	if (!motdInit)
 		initMotd();
 	if (MOTDLines.empty())
-		motd = getResponseFromCode(user, ERR_NOMOTD, NULL);
+		motd = getResponseFromCode(user, ERR_NOMOTD, makeStringParams());
 	else
 	{
-		motd = getResponseFromCode(user, RPL_MOTDSTART, NULL);
+		motd = getResponseFromCode(user, RPL_MOTDSTART, makeStringParams());
 		for (std::vector<std::string>::iterator it(MOTDLines.begin());
 			it != MOTDLines.end(); ++it)
 		{
 			motd += getResponseFromCode(
 				user, RPL_MOTD,
-				(std::string[]){ *it }
+				makeStringParams( *it )
 			);
 		}
-		motd += getResponseFromCode(user, RPL_ENDOFMOTD, NULL);
+		motd += getResponseFromCode(user, RPL_ENDOFMOTD, makeStringParams());
 	}
 	pushToQueue(user->_fd, motd, responseQueue);
 	return ;

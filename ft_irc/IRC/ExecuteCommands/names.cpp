@@ -50,12 +50,12 @@ void	IRC::names(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 			resp = getResponseFromCode(
 				user,
 				RPL_NAMREPLY,
-				(std::string[]){ "= " + name, names }
+				makeStringParams( "= " + name, names )
 			);
 		}
 	}
 	resp += getResponseFromCode(user,
-		RPL_ENDOFNAMES, (std::string[]){ name });
+		RPL_ENDOFNAMES, makeStringParams( name ));
 	pushToQueue(user->_fd, resp, responseQueue);
 	return ;
 }

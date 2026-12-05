@@ -24,7 +24,7 @@ void	IRC::userPrivmsg
 
 	if (!target)
 		resp = getResponseFromCode(user, 
-			ERR_NOSUCHNICK, (std::string[]){ name });
+			ERR_NOSUCHNICK, makeStringParams( name ));
 	else if (target == _bot)
 	{
 		resp = _bot->processUserMsg(msg);
@@ -37,7 +37,7 @@ void	IRC::userPrivmsg
 		if (target->isAway())
 		{
 			resp = getResponseFromCode(user, 
-				RPL_AWAY, (std::string[]){ name, target->_awayMsg });
+				RPL_AWAY, makeStringParams( name, target->_awayMsg ));
 			pushToQueue(user->_fd, resp, responseQueue);
 		}
 		resp = user->_prefix + " PRIVMSG " + name + " :" + msg + CMD_DELIM;
@@ -58,13 +58,13 @@ void	IRC::chanPrivmsg
 	if (!chan || !chan->hasJoined(user))
 	{
 		std::string	resp(getResponseFromCode(user, 
-			ERR_CANNOTSENDTOCHAN, (std::string[]){ name }));
+			ERR_CANNOTSENDTOCHAN, makeStringParams( name )));
 		pushToQueue(user->_fd, resp, responseQueue);
 	}
 	else
 		appendUserNotif(
 			user,
-			(std::string[]){ "PRIVMSG", name, ":" + msg, "" },
+			makeStringParams( "PRIVMSG", name, ":" + msg, "" ),
 			chan->_users, responseQueue, true
 		);
 	return ;
@@ -78,9 +78,9 @@ void	IRC::privmsg(Command const &cmd,
 
 	if (cmd._params.empty())
 		resp = getResponseFromCode(user, 
-			ERR_NORECIPIENT, (std::string[]){ cmd._type });
+			ERR_NORECIPIENT, makeStringParams( cmd._type ));
 	else if (cmd._params.size() == 1)
-		resp = getResponseFromCode(user, ERR_NOTEXTTOSEND, NULL);
+		resp = getResponseFromCode(user, ERR_NOTEXTTOSEND, makeStringParams());
 	if (!resp.empty())
 	{
 		pushToQueue(user->_fd, resp, responseQueue);

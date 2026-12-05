@@ -21,7 +21,7 @@ void	IRC::join(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 	if (cmd._params.empty())
 	{
 		resp = getResponseFromCode(user, 
-			ERR_NEEDMOREPARAMS, (std::string[]){ cmd._type });
+			ERR_NEEDMOREPARAMS, makeStringParams( cmd._type ));
 		pushToQueue(user->_fd, resp, responseQueue);
 		return ;
 	}
@@ -41,7 +41,7 @@ void	IRC::join(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 		if (!Channel::isNameLegal(name))
 		{
 			resp = getResponseFromCode(user, 
-				ERR_BADCHANMASK, (std::string[]){ name });
+				ERR_BADCHANMASK, makeStringParams( name ));
 			pushToQueue(user->_fd, resp, responseQueue);
 			continue ;
 		}
@@ -57,14 +57,14 @@ void	IRC::join(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 		if (res > 0)
 		{
 			resp = getResponseFromCode(user,
-				res, (std::string[]){ name });
+				res, makeStringParams( name ));
 			pushToQueue(user->_fd, resp, responseQueue);
 		}
 		else if (!res)
 		{
 			appendUserNotif(
 				user,
-				(std::string[]){ "JOIN", ":" + name, "" },
+				makeStringParams( "JOIN", ":" + name, "" ),
 				chan->_users,
 				responseQueue
 			);

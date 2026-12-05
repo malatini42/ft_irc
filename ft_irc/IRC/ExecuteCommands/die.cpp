@@ -18,7 +18,7 @@ void	IRC::die(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 
 	if (!user->_oper)
 	{
-		std::string	resp(getResponseFromCode(user, ERR_NOPRIVILEGES, NULL));
+		std::string	resp(getResponseFromCode(user, ERR_NOPRIVILEGES, makeStringParams()));
 		pushToQueue(user->_fd, resp, responseQueue);
 		return;
 	}

@@ -24,11 +24,11 @@ std::string	IRC::kickTarget
 
 	if (!target)
 		resp = getResponseFromCode(user, 
-			ERR_NOSUCHNICK, (std::string[]){ nick });
+			ERR_NOSUCHNICK, makeStringParams( nick ));
 
 	else if (!chan->hasJoined(target))
 		resp = getResponseFromCode(user, 
-			ERR_USERNOTINCHANNEL, (std::string[]){ nick, chan->_name });
+			ERR_USERNOTINCHANNEL, makeStringParams( nick, chan->_name ));
 
 	if (!resp.empty())
 	{
@@ -61,19 +61,19 @@ void	IRC::kick(Command const &cmd,
 	if (cmd._params.size() < 2)
 	{
 		resp = getResponseFromCode(user, 
-			ERR_NEEDMOREPARAMS, (std::string[]){ cmd._type });
+			ERR_NEEDMOREPARAMS, makeStringParams( cmd._type ));
 		pushToQueue(user->_fd, resp, responseQueue);
 		return ;
 	}
 	if (!chan)
 		resp = getResponseFromCode(user,
-			ERR_NOSUCHCHANNEL, (std::string[]){ chanName });
+			ERR_NOSUCHCHANNEL, makeStringParams( chanName ));
 	else if (!chan->hasJoined(user))
 		resp = getResponseFromCode(user, 
-			ERR_NOTONCHANNEL, (std::string[]){ chanName });
+			ERR_NOTONCHANNEL, makeStringParams( chanName ));
 	else if (!chan->isOperator(user))
 		resp = getResponseFromCode(user, 
-			ERR_CHANOPRIVSNEEDED, (std::string[]){ chanName });
+			ERR_CHANOPRIVSNEEDED, makeStringParams( chanName ));
 	if (!resp.empty())
 	{
 		pushToQueue(user->_fd, resp, responseQueue);

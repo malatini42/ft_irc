@@ -46,15 +46,15 @@ void	IRC::list(Command const &cmd, std::vector<t_clientCmd> &responseQueue)
 			ss << numVisible;
 			resp += getResponseFromCode(
 				user, RPL_LIST,
-				(std::string[]) {
+				makeStringParams(
 					it->first,
 					ss.str(),
 					it->second->_topic
-				}
+				)
 			);
 		}
 	}
-	resp += getResponseFromCode(user, RPL_LISTEND, NULL);
+	resp += getResponseFromCode(user, RPL_LISTEND, makeStringParams());
 	pushToQueue(user->_fd, resp, responseQueue);
 	return ;
 }

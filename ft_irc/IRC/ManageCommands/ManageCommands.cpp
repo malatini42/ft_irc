@@ -17,7 +17,7 @@ void	IRC::unknownCmd(Command const &cmd,
 {
 	std::string	resp(
 		getResponseFromCode(cmd._user, ERR_UNKNOWNCOMMAND,
-			(std::string[]) { cmd._type })
+			makeStringParams( cmd._type ))
 	);
 	pushToQueue(cmd._user->_fd, resp, responseQueue);
 	return ;
@@ -57,7 +57,7 @@ std::string	IRC::getErrorResponse(User *user,
 }
 
 std::string	IRC::appendUserNotif
-	(User *user, std::string		params[], std::set<User *> const &dest,
+	(User *user, std::vector<std::string> const &params, std::set<User *> const &dest,
 		std::vector<t_clientCmd>	&responseQueue, bool excludeUser) const
 {
 	std::string						msg(user->_prefix);

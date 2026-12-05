@@ -42,19 +42,16 @@ void	IRC::admin(Command const &cmd,
 	User	*user(cmd._user);
 
 	std::string	resp(
-		  getResponseFromCode(user, RPL_ADMINME, NULL)
-		+ getResponseFromCode(user, RPL_ADMINLOC1, (std::string[])
-			{
+		  getResponseFromCode(user, RPL_ADMINME, makeStringParams())
+		+ getResponseFromCode(user, RPL_ADMINLOC1, makeStringParams(
 				administrator.name
-			})
-		+ getResponseFromCode(user, RPL_ADMINLOC2, (std::string[])
-			{
+			))
+		+ getResponseFromCode(user, RPL_ADMINLOC2, makeStringParams(
 				administrator.location 
-			})
-		+ getResponseFromCode(user, RPL_ADMINEMAIL, (std::string[])
-			{ 
+			))
+		+ getResponseFromCode(user, RPL_ADMINEMAIL, makeStringParams(
 				administrator.email 
-			})
+			))
 	);
 	pushToQueue(user->_fd, resp, responseQueue);
 	return ; 
