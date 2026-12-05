@@ -53,12 +53,13 @@ bool	IRC::processClientCommand(t_clientCmd const &command,
 		if (_svPassword.empty())
 			user->_passwordOK = true;
 
-		if (!__APPLE__)
-			msg = getNoticeMsg(
-				_prefix, user,
-				std::string("*** Your hostname is set to ") + USR_HOST
-					+ " like everybody else."
-			);
+		#ifndef __APPLE__
+		msg = getNoticeMsg(
+			_prefix, user,
+			std::string("*** Your hostname is set to ") + USR_HOST
+				+ " like everybody else."
+		);
+		#endif
 		pushToQueue(fd, getNoticeMsg(_prefix, user, msg), responseQueue);
 	}
 	else
