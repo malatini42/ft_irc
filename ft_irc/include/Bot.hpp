@@ -27,7 +27,7 @@ class Bot: public User
 	public:
 		// Functions implemented here were added just to respect the canonical convention
 		Bot(void);
-		Bot(Bot const &src)
+		Bot(Bot const &src) : User(src)
 		{
 			*this = src;
 			return ;
